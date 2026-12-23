@@ -10,6 +10,7 @@ main() {
   link "$repo/hypr/macos.lua" "$config/hypr/macos.lua"
   link "$repo/hypr/gamemode.sh" "$config/hypr/gamemode.sh"
   load_in_hyprland "$config/hypr/hyprland.lua"
+  bind_game_mode "$config/hypr/bindings.lua"
   link "$repo/gtk-3.0/gtk.css" "$config/gtk-3.0/gtk.css"
   link "$repo/ghostty/macos-keybindings" "$config/ghostty/macos-keybindings"
   load_in_ghostty "$config/ghostty/config"
@@ -28,6 +29,15 @@ load_in_hyprland() {
   fi
   cp "$file" "$file.bak.$stamp"
   sed -i '/^require("hypr.bindings")/a require("hypr.macos") -- macOS shortcuts; remove this line to disable' "$file"
+  echo "edit    $file"
+}
+
+bind_game_mode() {
+  local file="$1"
+  [[ -f $file ]] || { echo "skip    $file does not exist"; return; }
+  grep -qE '^[^-]*gamemode\.sh' "$file" && return
+  cp "$file" "$file.bak.$stamp"
+  printf '\n-- Toggle reduced visual effects for gaming.\no.bind("SUPER + F1", "Game mode", os.getenv("HOME") .. "/.config/hypr/gamemode.sh")\n' >> "$file"
   echo "edit    $file"
 }
 

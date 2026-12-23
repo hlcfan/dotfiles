@@ -70,7 +70,7 @@ Press Alt+Tab to leave the game. Leaving reloads the Hyprland config, which also
 
 ## Uninstall
 
-1. Remove `require("hypr.macos")` from `~/.config/hypr/hyprland.lua` and run `hyprctl reload`.
+1. Remove `require("hypr.macos")` from `~/.config/hypr/hyprland.lua` and the `gamemode.sh` line from `~/.config/hypr/bindings.lua`. Then run `hyprctl reload`.
 2. Remove `config-file = ?macos-keybindings` from `~/.config/ghostty/config` and run `omarchy restart terminal`.
 3. Close Firefox and delete `user.js` and `customKeys.json` from its profile folder.
 4. Open Firefox, reset `ui.key.accelKey` in `about:config`, and restart Firefox.
