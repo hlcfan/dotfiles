@@ -62,3 +62,6 @@ background = #000000
 # # Just for example:
 # resize-overlay-duration = 4s 200ms
 
+
+# macOS shortcuts (Command = Super)
+config-file = ?macos-keybindings

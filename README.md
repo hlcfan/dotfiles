@@ -14,6 +14,10 @@ The script overwrites the instruction files and refreshes each included skill.
 It preserves unrelated skill folders and leaves global skill registries untouched.
 Removing a skill from this repository does not remove its installed copies.
 
+## Install macOS shortcuts on Omarchy
+
+Run `./macos-keybindings/install.sh`. See [macOS shortcuts on Omarchy](macos-keybindings/README.md) for the shortcuts and the uninstall steps.
+
 ## Add generic password
 
     security add-generic-password -a ${USER} -s playground -w $(pwgen)

@@ -1,0 +1,37 @@
+# macOS shortcuts for Ghostty on Linux. SUPER is Command, ALT is Option.
+# Loaded by the config-file line in `config`; remove that line to disable.
+# Ctrl+C/D/Z/R are untouched and still go to the shell.
+
+# Clipboard
+keybind = super+c=copy_to_clipboard:mixed
+keybind = super+v=paste_from_clipboard
+keybind = super+a=select_all
+
+# Windows, tabs and splits
+keybind = super+n=new_window
+keybind = super+t=new_tab
+keybind = super+w=close_surface
+keybind = super+shift+[=previous_tab
+keybind = super+shift+]=next_tab
+keybind = super+1=goto_tab:1
+keybind = super+2=goto_tab:2
+keybind = super+3=goto_tab:3
+keybind = super+4=goto_tab:4
+keybind = super+5=goto_tab:5
+keybind = super+6=goto_tab:6
+keybind = super+7=goto_tab:7
+keybind = super+8=goto_tab:8
+keybind = super+9=last_tab
+keybind = super+d=new_split:right
+keybind = super+[=goto_split:previous
+keybind = super+]=goto_split:next
+
+# Search and settings
+keybind = super+f=start_search
+keybind = super+,=open_config:os_open
+
+# Line start and end (Ctrl+A / Ctrl+E), then previous and next prompt
+keybind = super+arrow_left=text:\x01
+keybind = super+arrow_right=text:\x05
+keybind = super+arrow_up=jump_to_prompt:-1
+keybind = super+arrow_down=jump_to_prompt:1

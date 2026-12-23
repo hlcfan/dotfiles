@@ -1,0 +1,15 @@
+/* macOS text movement for GTK 3 apps and Firefox. SUPER is Command, ALT is Option. */
+@binding-set macos-text {
+  bind "<super>Left" { "move-cursor" (display-line-ends, -1, 0) };
+  bind "<super>Right" { "move-cursor" (display-line-ends, 1, 0) };
+  bind "<super>Up" { "move-cursor" (buffer-ends, -1, 0) };
+  bind "<super>Down" { "move-cursor" (buffer-ends, 1, 0) };
+  bind "<shift><super>Left" { "move-cursor" (display-line-ends, -1, 1) };
+  bind "<shift><super>Right" { "move-cursor" (display-line-ends, 1, 1) };
+  bind "<shift><super>Up" { "move-cursor" (buffer-ends, -1, 1) };
+  bind "<shift><super>Down" { "move-cursor" (buffer-ends, 1, 1) };
+  bind "<shift><alt>Left" { "move-cursor" (words, -1, 1) };
+  bind "<shift><alt>Right" { "move-cursor" (words, 1, 1) };
+  bind "<alt>BackSpace" { "delete-from-cursor" (word-ends, -1) };
+}
+entry, textview { -gtk-key-bindings: macos-text; }
