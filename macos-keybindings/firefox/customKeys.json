@@ -35,8 +35,6 @@
     "modifiers": "accel",
     "key": "9"
   },
-  "goBackKb": {},
-  "goForwardKb": {},
   "key_fullZoomReduce": {
     "modifiers": "control",
     "key": "-"

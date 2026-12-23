@@ -8,6 +8,7 @@ stamp="$(date +%Y%m%d%H%M%S)"
 
 main() {
   link "$repo/hypr/macos.lua" "$config/hypr/macos.lua"
+  link "$repo/hypr/gamemode.sh" "$config/hypr/gamemode.sh"
   load_in_hyprland "$config/hypr/hyprland.lua"
   link "$repo/gtk-3.0/gtk.css" "$config/gtk-3.0/gtk.css"
   link "$repo/ghostty/macos-keybindings" "$config/ghostty/macos-keybindings"

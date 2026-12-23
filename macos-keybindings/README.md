@@ -16,6 +16,7 @@ I last tested them on 2026-12-23 with Hyprland 0.57.2, Ghostty 1.4.0, Firefox 16
 | File | Linked from | What it does |
 | --- | --- | --- |
 | `hypr/macos.lua` | `~/.config/hypr/` | Swaps Alt and Super, moves the Omarchy shortcuts that used Command, and translates keys for Chrome and Chromium |
+| `hypr/gamemode.sh` | `~/.config/hypr/` | Turns visual effects on or off for games |
 | `ghostty/macos-keybindings` | `~/.config/ghostty/` | Defines the Command shortcuts in Ghostty |
 | `firefox/user.js` | The Firefox profile | Sets `ui.key.accelKey` to 91, which makes Command the main shortcut key |
 | `firefox/customKeys.json` | The Firefox profile | Moves tab switching to Command and a number, and keeps zoom on Ctrl |
@@ -28,13 +29,13 @@ I last tested them on 2026-12-23 with Hyprland 0.57.2, Ghostty 1.4.0, Firefox 16
 | Switch to workspace 1 to 10 | Super+number | Alt+number |
 | Focus a window | Super+arrow | Super+Ctrl+Alt+arrow |
 | Swap windows | Super+Shift+arrow | Super+Ctrl+Alt+Shift+arrow |
-| Next workspace | Super+Tab | Alt+Right or Super+Ctrl+Alt+Tab |
-| Previous workspace | Super+Shift+Tab | Alt+Left or Super+Ctrl+Alt+Shift+Tab |
+| Next workspace | Super+Tab | Alt+Right |
+| Previous workspace | Super+Shift+Tab | Alt+Left |
 | Close, float, full screen, pop out | Super+W, T, F, O | Super+Ctrl+Shift+W, T, F, O |
 | Workspace layout, scratchpad, last notification | Super+L, S, comma | Super+Ctrl+Shift+L, S, comma |
 | Activity, editor, maps | Super+Shift+T, N, S | Super+Shift+Alt+T, N, S |
 
-Super+Tab now switches windows. Super+Q still closes the window, and Super+0 still opens workspace 10.
+Super+Tab now switches windows. Super+Q still closes the window.
 
 Two shortcuts are additions. Alt+Shift+number moves the window to that workspace and follows it, like Super+Shift+number. Alt+C opens the clipboard manager, like Super+Ctrl+V.
 
@@ -46,11 +47,21 @@ Ghostty and Firefox receive the real Command keys and handle them. Chrome and Ch
 
 Every other app gets only Command+C, V, X, and A, which Omarchy already translates to Ctrl. To send an app the real keys instead, set up its own Command shortcuts first. Then add its window class to `native_apps` in `macos.lua`.
 
-Firefox, Chrome, and Chromium accept only Ctrl+click for opening a link in a new tab. `macos.lua` turns Command+click into Ctrl+click in all three. Command+drag still moves the window, once the pointer has moved 10 pixels.
+Firefox, Chrome, and Chromium accept only Ctrl+click for opening a link in a new tab. `macos.lua` turns Command+click into Ctrl+click in all three. Command+drag still moves the window, once the pointer has moved 10 pixels. Dragging is off in games and full-screen windows, because it would take them out of full screen.
+
+## Game mode
+
+Game mode starts when a game window gets focus and stops when it loses focus. Omarchy decides what is a game and gives its window the `game` tag. Game mode makes these changes:
+
+- The key beside the space bar is Alt again, and the Windows key is Super.
+- The shortcuts for workspaces, copy and paste with Super, the clipboard manager, closing the window with Super+Q, and dragging windows are off.
+- `gamemode.sh` turns off animations, blur, shadows, rounding, and gaps.
+
+Press Alt+Tab to leave the game. Leaving reloads the Hyprland config, which also resets effects that you turned off by hand. To check whether Omarchy tagged a game, run `hyprctl clients` and look for `game` in its `tags` line.
 
 ## Known limits
 
-- Omarchy keeps Command+K, J, G, M, I, 0, plus, and minus, so apps never see them.
+- Omarchy keeps Command+K, J, G, M, I, plus, and minus, so apps never see them.
 - Apps never see Alt+number, Alt+Shift+number, Alt+C, Alt+Left, or Alt+Right. To move by word, press Ctrl+Left or Ctrl+Right. In tmux, those Alt keys no longer switch windows.
 - Most Ctrl shortcuts in Firefox stop working. Ctrl+Tab and zoom still work.
 - A website that has its own Ctrl shortcuts, such as Ctrl+B for bold, may ignore Command in Firefox.
