@@ -19,7 +19,7 @@
 # ==========================
 # # The config file consists of simple key-value pairs,
 # # separated by equals signs.
-font-family = ComicCode Nerd Font
+font-family = "ComicCode Nerd Font"
 font-size = 16
 font-feature = -calt, -liga, -dlig
 theme = catppuccin-mocha
@@ -40,6 +40,19 @@ cursor-color = #fbcfe8
 cursor-text = #18181b
 
 keybind = global:ctrl+grave_accent=toggle_quick_terminal
+
+
+# Clipboard
+# keybind = super+c=copy_to_clipboard
+# keybind = super+v=paste_from_clipboard
+
+# Tab navigation
+keybind = alt+shift+[=previous_tab
+keybind = alt+shift+]=next_tab
+# keybind = ctrl+t=new_tab
+keybind = f13=new_tab
+keybind = f14=close_tab:this
+
 # window-padding-x = 2
 #
 # # Spacing around the equals sign does not matter.
@@ -62,6 +75,18 @@ background = #000000
 # # Just for example:
 # resize-overlay-duration = 4s 200ms
 
+
+# Slowdown mouse scrolling
+mouse-scroll-multiplier = 0.95
+
+# Fix general slowness on hyprland (https://github.com/ghostty-org/ghostty/discussions/3224)
+async-backend = epoll
+
+# Send Shift+Enter as CSI-u so TUIs can distinguish it from Enter.
+keybind = shift+enter=csi:13;2u
+
+# Legacy encoding sends Alt+Shift+Enter the same as Alt+Enter; send CSI-u so tmux can match M-S-Enter.
+keybind = alt+shift+enter=csi:13;4u
 
 # macOS shortcuts (Command = Super)
 config-file = ?macos-keybindings
